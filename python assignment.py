@@ -19,7 +19,7 @@ COLORS = {
     "red": "#DC2626", "pink": "#DB2777", "surface": "#1E293B",
     "muted": "#94A3B8", "white": "#F8FAFC"
 }
-# -------------------- DATABASE -------------------
+# -------------------- DATABASE
 def connect_db():
     return sqlite3.connect(DB_NAME)
 def create_table():
