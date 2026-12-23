@@ -19,7 +19,7 @@ COLORS = {
     "red": "#DC2626", "pink": "#DB2777", "surface": "#1E293B",
     "muted": "#94A3B8", "white": "#F8FAFC"
 }
-# -------------------- DATABASE -------------------
+# -------------------- DATABASE
 def connect_db():
     return sqlite3.connect(DB_NAME)
 def create_table():
@@ -102,12 +102,10 @@ def get_products(search_text=""):
             ORDER BY name
         """, (pattern, pattern, pattern, pattern, pattern)).fetchall()
 def get_all_products():
-    with connect_db() as conn:
-        return conn.execute("""
-            SELECT product_id, name, category, price, quantity, unit, supplier
-            FROM products
-            ORDER BY name
-        """).fetchall()
+    with connect_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM products ORDER BY name")
+        return cursor.fetchall()
 # -------------------- APPLICATION -----------------
 class InventoryApp(ctk.CTk):
     def __init__(self):
@@ -290,7 +288,7 @@ class InventoryApp(ctk.CTk):
         try:
             price = float(price_text)
             quantity = int(quantity_text)
-            if price < 0 or quantity < 0:
+            if not 0 <= price < float("inf") or quantity < 0:
                 raise ValueError
         except ValueError:
             messagebox.showerror(
@@ -427,9 +425,10 @@ class InventoryApp(ctk.CTk):
         self.set_entry(self.price_entry, values[5])
         self.set_entry(self.supplier_entry, values[6])
     @staticmethod
-    def set_entry(entry, value):
-        entry.delete(0, "end")
-        entry.insert(0, value)
+@staticmethod
+def set_entry(entry, value):
+    entry.delete(0, tk.END)
+    entry.insert(0, str(value))
     def clear_form(self):
         entries = [
             self.id_entry, self.name_entry, self.price_entry,
