@@ -50,11 +50,14 @@ def create_table():
             )
 def code_exists(product_id):
     with connect_db() as conn:
-        row = conn.execute(
-            "SELECT 1 FROM products WHERE LOWER(product_id)=LOWER(?)",
+        result = conn.execute(
+            "SELECT product_id FROM products WHERE LOWER(product_id)=LOWER(?)",
             (product_id,)
         ).fetchone()
-        return row is not None
+
+        if result:
+            return True
+        return False
 def name_exists(name, supplier, exclude_id=None):
     with connect_db() as conn:
         query = """
