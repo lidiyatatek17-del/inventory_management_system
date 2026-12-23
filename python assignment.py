@@ -239,7 +239,7 @@ class InventoryApp(ctk.CTk):
             "supplier": "Supplier", "value": "Stock Value (Birr)"
         }
         widths = {
-            "id": 85, "name": 145, "category": 120, "quantity": 75,
+            "id": 85, "name": 145, "category": 110, "quantity": 75,
             "unit": 75, "price": 105, "supplier": 120, "value": 125
         }
         for col in columns:
