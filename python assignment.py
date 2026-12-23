@@ -397,7 +397,10 @@ class InventoryApp(ctk.CTk):
             self.tree.delete(item)
         for product_id, name, category, price, quantity, unit, supplier in rows:
             stock_value = price * quantity
-            tags = ("low_stock",) if quantity <= LOW_STOCK_LIMIT else ()
+            tags = ()
+
+if quantity <= LOW_STOCK_LIMIT:
+    tags = ("low_stock",)
             self.tree.insert(
                 "", "end",
                 values=(
