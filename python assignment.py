@@ -288,7 +288,7 @@ class InventoryApp(ctk.CTk):
         try:
             price = float(price_text)
             quantity = int(quantity_text)
-            if price < 0 or quantity < 0:
+            if not 0 <= price < float("inf") or quantity < 0:
                 raise ValueError
         except ValueError:
             messagebox.showerror(
