@@ -102,12 +102,10 @@ def get_products(search_text=""):
             ORDER BY name
         """, (pattern, pattern, pattern, pattern, pattern)).fetchall()
 def get_all_products():
-    with connect_db() as conn:
-        return conn.execute("""
-            SELECT product_id, name, category, price, quantity, unit, supplier
-            FROM products
-            ORDER BY name
-        """).fetchall()
+    with connect_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM products ORDER BY name")
+        return cursor.fetchall()
 # -------------------- APPLICATION -----------------
 class InventoryApp(ctk.CTk):
     def __init__(self):
