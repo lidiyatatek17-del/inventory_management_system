@@ -105,7 +105,7 @@ def get_all_products():
             FROM products
             ORDER BY name
         """).fetchall()
-# -------------------- APPLICATION -------------------
+# -------------------- APPLICATION -----------------
 class InventoryApp(ctk.CTk):
     def __init__(self):
         super().__init__()
