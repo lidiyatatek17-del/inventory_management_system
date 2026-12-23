@@ -391,20 +391,19 @@ class InventoryApp(ctk.CTk):
         if not rows:
             messagebox.showinfo("No results", "No matching product was found.")
     def refresh_table(self):
-    products = get_all_products()
-    self.fill_table(products)
-    self.status_label.configure(
-        text="Showing " + str(len(products)) + " product(s)."
-    )
+        products = get_all_products()
+        self.fill_table(products)
+        self.status_label.configure(
+            text="Showing " + str(len(products)) + " product(s)."
+        )
     def fill_table(self, rows):
         for item in self.tree.get_children():
             self.tree.delete(item)
         for product_id, name, category, price, quantity, unit, supplier in rows:
             stock_value = price * quantity
             tags = ()
-
-if quantity <= LOW_STOCK_LIMIT:
-    tags = ("low_stock",)
+            if quantity <= LOW_STOCK_LIMIT:
+                tags = ("low_stock",)
             self.tree.insert(
                 "", "end",
                 values=(
@@ -432,12 +431,12 @@ if quantity <= LOW_STOCK_LIMIT:
         entry.delete(0, "end")
         entry.insert(0, value)
     def clear_form(self):
-        entries = [self.id_entry, self.name_entry,
-           self.price_entry, self.quantity_entry,
-           self.supplier_entry]
-
-for entry in entries:
-    entry.delete(0, tk.END)
+        entries = [
+            self.id_entry, self.name_entry, self.price_entry,
+            self.quantity_entry, self.supplier_entry
+        ]
+        for entry in entries:
+            entry.delete(0, tk.END)
         self.category_box.set(CATEGORIES[0])
         self.unit_box.set(UNITS[0])
         self.selected_product_id = None
