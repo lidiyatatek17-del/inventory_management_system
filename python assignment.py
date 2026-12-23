@@ -2,7 +2,7 @@ import sqlite3
 import tkinter as tk
 from tkinter import ttk, messagebox
 import customtkinter as ctk
-#  SETTING 
+# SETTING 
 DB_NAME = "inventory_new.db"
 LOW_STOCK_LIMIT = 10
 CATEGORIES = [
