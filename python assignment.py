@@ -425,11 +425,12 @@ class InventoryApp(ctk.CTk):
         entry.delete(0, "end")
         entry.insert(0, value)
     def clear_form(self):
-        for entry in (
-            self.id_entry, self.name_entry, self.price_entry,
-            self.quantity_entry, self.supplier_entry
-        ):
-            entry.delete(0, "end")
+        entries = [self.id_entry, self.name_entry,
+           self.price_entry, self.quantity_entry,
+           self.supplier_entry]
+
+for entry in entries:
+    entry.delete(0, tk.END)
         self.category_box.set(CATEGORIES[0])
         self.unit_box.set(UNITS[0])
         self.selected_product_id = None
