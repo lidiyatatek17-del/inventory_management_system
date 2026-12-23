@@ -388,10 +388,11 @@ class InventoryApp(ctk.CTk):
         if not rows:
             messagebox.showinfo("No results", "No matching product was found.")
     def refresh_table(self):
-        rows = get_all_products()
-        self.fill_table(rows)
-        if hasattr(self, "status_label"):
-            self.status_label.configure(text=f"Showing {len(rows)} product(s).")
+    products = get_all_products()
+    self.fill_table(products)
+    self.status_label.configure(
+        text="Showing " + str(len(products)) + " product(s)."
+    )
     def fill_table(self, rows):
         for item in self.tree.get_children():
             self.tree.delete(item)
