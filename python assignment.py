@@ -426,9 +426,10 @@ if quantity <= LOW_STOCK_LIMIT:
         self.set_entry(self.price_entry, values[5])
         self.set_entry(self.supplier_entry, values[6])
     @staticmethod
-    def set_entry(entry, value):
-        entry.delete(0, "end")
-        entry.insert(0, value)
+@staticmethod
+def set_entry(entry, value):
+    entry.delete(0, tk.END)
+    entry.insert(0, str(value))
     def clear_form(self):
         entries = [self.id_entry, self.name_entry,
            self.price_entry, self.quantity_entry,
